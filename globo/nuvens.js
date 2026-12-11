@@ -27,7 +27,7 @@ const legenda = $('.cloud-caption'), rotulo = $('.cloud-caption-label'), nome = 
 const pecas = [...dive.querySelectorAll('.cloud-piece')];
 
 const chegadas = [...document.querySelectorAll('[data-nuvem]')];
-const fundos = [...new Set(chegadas.flatMap((el) => [el.previousElementSibling, el].map((s) => s?.querySelector(':scope > .fundo')).filter(Boolean)))];
+const fundos = [...new Set(chegadas.flatMap((el) => [el.previousElementSibling, el].map((s) => s?.querySelector(':scope > .fundo, :scope > .palco')).filter(Boolean)))];
 const cidade = document.querySelector('.cidade');
 const foto = cidade.querySelector('.foto'), vapor = cidade.querySelector('.vapor'), fundoCidade = cidade.querySelector('.fundo');
 const progresso = new WeakMap();
@@ -180,8 +180,8 @@ function pintar(direto = false) {
   // e a que chega só aparece quando as nuvens já cobriram tudo
   const fixos = new Map();
   for (const el of chegadas) {
-    const antes = el.previousElementSibling?.querySelector(':scope > .fundo');
-    const depois = el.querySelector(':scope > .fundo');
+    const antes = el.previousElementSibling?.querySelector(':scope > .fundo, :scope > .palco');
+    const depois = el.querySelector(':scope > .fundo, :scope > .palco');
     const topo = el.getBoundingClientRect().top;
     const trocando = ativo && topo > 0 && topo < vh;
     el.style.backgroundColor = trocando ? 'transparent' : '';

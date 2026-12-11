@@ -284,7 +284,7 @@ async function iniciar() {
     camera.aspect = largura / altura;
     // horizonte grande na metade de baixo, com o texto no alto
     const raio = Math.min(altura * 0.8, largura * 0.95);
-    const centro = altura * 0.55 + raio;
+    const centro = Math.max(altura * 0.55, chamada.offsetTop + chamada.offsetHeight + 30) + raio;
     camera.position.z = (altura / 2) / (raio * Math.tan(rad(camera.fov / 2)));
     pontos.material.uniforms.escala.value = Math.max(1.6, raio * 0.0062 * renderer.getPixelRatio());
     camera.setViewOffset(largura, altura, 0, altura / 2 - centro, largura, altura);
@@ -316,7 +316,7 @@ async function iniciar() {
       v.project(camera);
       const y = ((1 - v.y) / 2) * altura;
       const mostrar = (n === 0 && s < 1.4) || (n > 0 && n === atual);
-      r.el.style.opacity = mostrar ? suave(0.05, 0.3, frente) * suave(altura * 0.4, altura * 0.46, y) : 0;
+      r.el.style.opacity = mostrar ? suave(0.05, 0.3, frente) * suave(chamada.offsetTop + chamada.offsetHeight, chamada.offsetTop + chamada.offsetHeight + 40, y) : 0;
       r.el.style.transform = `translate(${((v.x + 1) / 2) * largura}px, ${y}px) translate(-50%, ${n === 0 ? '8px' : 'calc(-100% - 8px)'})`;
     });
 

@@ -404,16 +404,34 @@ def home(posts):
   {carrossel(posts)}
   <p class="todos">{seta("Todos os artigos", "/blog/")}</p>
 </section>"""
-    globo = f"""<section class="globo" id="contato" data-tema="escuro">
+    etapas = ["Análise do perfil", "Visto certo para o objetivo", "Documentos", "Formulários", "Agendamento", "Preparo para a entrevista", "Acompanhamento até a resposta"]
+    passos = "".join(f"<li><span>{i:02d}</span>{t}</li>" for i, t in enumerate(etapas, 1))
+    globo = f"""<section class="globo" id="mundo" data-tema="escuro" data-nuvem="{e("|O mundo|São 195 países no mapa. A gente conhece o caminho para cada um.")}">
   <div class="palco">
     <img class="poster" src="/poster.webp" alt="" loading="lazy">
     <canvas aria-hidden="true"></canvas>
     <div class="rotulos" aria-hidden="true"></div>
-    <div class="chamada-final some">
-      <h2>De Curitiba para o mundo</h2>
-      <p>Assessoramos vistos para qualquer país que exija. Conte para onde vai e o que pretende fazer: a primeira conversa é sem compromisso, no Pátio Batel ou online.</p>
-      {formulario()}
+    <div class="chamada-final">
+      <h2>O mundo é grande. O caminho até ele, a gente organiza</h2>
+      <p>Viajar começa bem antes do embarque. Entre a vontade de ir e o carimbo no passaporte existe um processo inteiro, e é dele que a Hub cuida, para qualquer país que exija visto.</p>
+      <ol class="etapas">{passos}</ol>
+      {botao("Falar com a Hub no WhatsApp", WA)}
     </div>
+  </div>
+</section>"""
+    contato = f"""<section class="fim-contato" id="contato">
+  <div class="dupla">
+    <div>
+      <h2>Vamos começar pelo seu caso</h2>
+      <p>Conte para onde vai e o que pretende fazer. A primeira conversa é sem compromisso e o WhatsApp abre com a sua mensagem pronta.</p>
+      <ul class="dados">
+        <li><strong>Endereço</strong>Shopping Pátio Batel, Curitiba</li>
+        <li><strong>Horário</strong>Segunda a sábado, das 10h às 21h, e online para todo o Brasil</li>
+        <li><strong>WhatsApp</strong><a href="{WA}" target="_blank" rel="noopener">(41) 9 9981-0368</a></li>
+        <li><strong>E-mail</strong><a href="mailto:contato@hubvistos.com.br">contato@hubvistos.com.br</a></li>
+      </ul>
+    </div>
+    {formulario()}
   </div>
 </section>"""
     ld = [
@@ -422,7 +440,7 @@ def home(posts):
          "areaServed": "BR"},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in FAQ]},
     ]
-    corpo = rota() + cidade() + paises() + consular + faq + blog + globo
+    corpo = rota() + cidade() + paises() + globo + consular + faq + blog + contato
     return pagina("Assessoria e consultoria para visto americano em Curitiba | Hub Vistos",
                   "Assessoria e consultoria para visto americano em Curitiba: análise do caso, DS-160, agendamento e preparo para a entrevista. Também Green Card, Canadá, México, Austrália, Taiwan e Vietnã.",
                   BASE + "/", corpo, "inicio", ("site", "nuvens", "globo"), ld)

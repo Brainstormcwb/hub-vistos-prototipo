@@ -133,17 +133,26 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .palco canvas.arrastando { cursor: grabbing; }
 .poster { position: absolute; left: 50%; top: 56%; transform: translateX(-50%); width: min(130vh, 150vw); max-width: none; }
 .com3d .poster { display: none; }
-.chamada-final { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; text-align: center; padding: 96px 20px 0; }
-.chamada-final h2 { margin-bottom: 12px; }
-.chamada-final > p { margin-bottom: 18px; }
+.chamada-final { position: relative; z-index: 2; max-width: 860px; margin: 0 auto; text-align: center; padding: 100px 20px 0; }
+.chamada-final h2 { max-width: 640px; margin: 0 auto 14px; }
+.chamada-final > p { max-width: 600px; margin: 0 auto 22px; }
+.etapas { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 0; margin: 0 auto 26px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 500; }
+.etapas li { display: flex; align-items: center; }
+.etapas li + li::before { content: ""; width: 18px; height: 1px; background: currentColor; opacity: .35; margin: 0 12px; }
+.etapas span { color: var(--sol); margin-right: 7px; }
 .contato { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: left; }
 .contato label { display: grid; gap: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 500; }
 .contato .larga, .contato .botao, .contato .nota { grid-column: 1 / -1; }
-.contato input, .contato select, .contato textarea { font: inherit; font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--papel); background: rgb(8 30 36 / .72); border: 1px solid rgb(247 246 241 / .35); border-radius: 2px; padding: 10px 12px; width: 100%; }
+.contato input, .contato select, .contato textarea { font: inherit; font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--tinta); background: #fff; border: 1px solid rgb(22 48 47 / .25); border-radius: 2px; padding: 11px 12px; width: 100%; }
+.fim-contato { padding: 130px var(--lado) 120px; background: #eef1ed; }
+.fim-contato .dupla { align-items: center; }
+.dados { list-style: none; margin-top: 26px; }
+.dados li { border-top: 1px solid rgb(22 48 47 / .15); padding: 12px 0; display: grid; grid-template-columns: 110px 1fr; gap: 12px; font-size: 15.5px; }
+.dados strong { font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding-top: 3px; }
 .contato select option { color: #16302f; }
 .contato textarea { resize: none; }
-.contato .botao { border: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .09em; justify-self: center; }
-.contato .nota { font-size: 12.5px; opacity: .75; text-align: center; margin: 0; }
+.contato .botao { border: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .09em; justify-self: start; }
+.contato .nota { font-size: 12.5px; opacity: .7; margin: 0; }
 html:not(.com3d) .globo { height: auto; }
 html:not(.com3d) .palco { height: auto; min-height: 0; padding-bottom: 46vh; }
 html:not(.com3d) .poster { top: auto; bottom: -55vh; }
@@ -227,7 +236,10 @@ html:not(.com3d) .poster { top: auto; bottom: -55vh; }
   .rota-lista li:last-child a { border-bottom: 0; }
   .rota-lista a[aria-current] { border-bottom-color: rgb(22 48 47 / .1); box-shadow: inset 3px 0 var(--sol); padding-left: 12px; }
   .rota-topo { border: 0; padding: 8px 12px; }
-  .chamada-final > p, .contato .nota { display: none; }
+  .etapas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; text-align: left; font-size: 11px; }
+  .etapas li + li::before { display: none; }
+  .chamada-final { padding-top: 92px; }
+  .dados li { grid-template-columns: 1fr; gap: 2px; }
 }
 @media (max-width: 760px) {
   body { font-size: 16px; }
