@@ -147,6 +147,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 html:not(.com3d) .globo { height: auto; }
 html:not(.com3d) .palco { height: auto; min-height: 0; padding-bottom: 46vh; }
 html:not(.com3d) .poster { top: auto; bottom: -55vh; }
+.pino { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 9px; white-space: nowrap; pointer-events: none; opacity: 0; color: #f3d9a4; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; text-shadow: 0 1px 6px #000; }
+.pino.hub { color: var(--sol); font-size: 12.5px; }
+.pino.hub b { font-weight: 600; }
+.pino i { position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.pino i::after { content: ""; position: absolute; inset: -5px; border: 1px solid currentColor; border-radius: 50%; animation: pulso 1.4s ease-out infinite; }
+.pino b { font-weight: 500; opacity: 0; transform: translateX(-6px); transition: opacity .4s, transform .4s; }
+.pino.chegou b { opacity: 1; transform: none; }
+@keyframes pulso { from { transform: scale(.5); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
 .rotulo { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; text-shadow: 0 1px 6px #000; }
 
 .rodape { background: var(--noite); color: var(--papel); padding: 56px var(--lado); font-size: 14px; }

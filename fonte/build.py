@@ -411,7 +411,7 @@ def home(posts):
     <div class="rotulos" aria-hidden="true"></div>
     <div class="chamada-final some">
       <h2>De Curitiba para o mundo</h2>
-      <p>Conte para onde vai e o que pretende fazer. A primeira conversa é sem compromisso, no Pátio Batel ou online.</p>
+      <p>Assessoramos vistos para qualquer país que exija. Conte para onde vai e o que pretende fazer: a primeira conversa é sem compromisso, no Pátio Batel ou online.</p>
       {formulario()}
     </div>
   </div>

@@ -22,6 +22,19 @@ const VISTAS = [
   { lat: -24, lon: -254 },
 ];
 
+// rotas que surgem enquanto a pessoa rola ou arrasta; os destinos principais da Hub ganham traço e nome mais fortes
+const MUNDO = [
+  ['Estados Unidos', 40.71, -74.01, 1], ['Canadá', 43.65, -79.38, 1], ['México', 19.43, -99.13, 1],
+  ['Austrália', -33.87, 151.21, 1], ['Taiwan', 25.03, 121.56, 1], ['Vietnã', 21.03, 105.85, 1],
+  ['Reino Unido', 51.51, -0.13], ['França', 48.86, 2.35], ['Portugal', 38.72, -9.14], ['Espanha', 40.42, -3.7],
+  ['Itália', 41.9, 12.5], ['Alemanha', 52.52, 13.4], ['Irlanda', 53.35, -6.26], ['Holanda', 52.37, 4.9],
+  ['Suíça', 46.95, 7.45], ['Japão', 35.68, 139.69], ['Coreia do Sul', 37.57, 126.98], ['China', 39.9, 116.4],
+  ['Índia', 28.61, 77.21], ['Emirados Árabes', 25.2, 55.27], ['Turquia', 41.01, 28.98], ['Egito', 30.04, 31.24],
+  ['África do Sul', -33.92, 18.42], ['Marrocos', 34.02, -6.84], ['Argentina', -34.6, -58.38], ['Chile', -33.45, -70.67],
+  ['Peru', -12.05, -77.04], ['Colômbia', 4.71, -74.07], ['Nova Zelândia', -36.85, 174.76], ['Tailândia', 13.76, 100.5],
+  ['Singapura', 1.35, 103.82],
+].map(([nome, lat, lon, hub]) => ({ nome, lat, lon, hub: !!hub }));
+
 const secao = document.querySelector('.globo');
 const palco = secao?.querySelector('.palco');
 const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -200,6 +213,61 @@ async function iniciar() {
   });
 
   const caixa = palco.querySelector('.rotulos');
+  const chamada = palco.querySelector('.chamada-final');
+  const voos = [];
+  const pontoVoo = new THREE.Vector3();
+
+  // procura um destino que esteja de frente e abaixo do formulário, e lança a rota até ele
+  function novoVoo(agora) {
+    // fora do retângulo do formulário (dos lados dele vale) e abaixo do menu
+    const caixaP = palco.getBoundingClientRect(), f = chamada.getBoundingClientRect();
+    const fx1 = f.left - caixaP.left - 24, fx2 = f.right - caixaP.left + 24, fy2 = f.bottom - caixaP.top + 24;
+    const candidatos = MUNDO.filter((d) => !voos.some((o) => o.d === d)).sort(() => Math.random() - 0.5);
+    for (const d of candidatos) {
+      pontoVoo.copy(vetor(d.lat, d.lon, 1.02)).applyMatrix4(globo.matrixWorld);
+      const frente = pontoVoo.clone().normalize().dot(camera.position.clone().sub(pontoVoo).normalize());
+      pontoVoo.project(camera);
+      const x = ((pontoVoo.x + 1) / 2) * largura, y = ((1 - pontoVoo.y) / 2) * altura;
+      const naFrenteDoForm = x > fx1 && x < fx2 && y < fy2;
+      if (frente < 0.2 || naFrenteDoForm || y < altura * 0.14 || y > altura * 0.94 || x < largura * 0.06 || x > largura * 0.86) continue;
+      const fim = vetor(d.lat, d.lon);
+      const alto = 0.03 + 0.15 * (origem.angleTo(fim) / Math.PI);
+      const curva = new THREE.CatmullRomCurve3(Array.from({ length: 49 }, (_, i) => naRota(origem, fim, i / 48).multiplyScalar(1.016 + alto * Math.sin((Math.PI * i) / 48))));
+      const mat = new THREE.MeshBasicMaterial({ color: 0xfdba3d, transparent: true, opacity: 1 });
+      const tubo = new THREE.Mesh(new THREE.TubeGeometry(curva, 120, d.hub ? 0.0024 : 0.0017, LADOS), mat);
+      tubo.geometry.setDrawRange(0, 0);
+      globo.add(tubo);
+      const el = document.createElement('span');
+      el.className = 'pino' + (d.hub ? ' hub' : '');
+      el.innerHTML = '<i></i><b></b>';
+      el.querySelector('b').textContent = d.nome;
+      caixa.append(el);
+      voos.push({ d, tubo, mat, el, v: vetor(d.lat, d.lon, 1.02), nasce: agora });
+      return true;
+    }
+    return false;
+  }
+
+  function atualizarVoos(agora) {
+    for (let i = voos.length - 1; i >= 0; i--) {
+      const o = voos[i];
+      const idade = (agora - o.nasce) / 1000;
+      o.tubo.geometry.setDrawRange(0, Math.floor(120 * suave(0, 1.3, idade)) * LADOS * 6);
+      const some = 1 - suave(3.8, 4.6, idade);
+      o.mat.opacity = some;
+      const chegou = idade > 1.3;
+      o.el.classList.toggle('chegou', chegou);
+      pontoVoo.copy(o.v).applyMatrix4(globo.matrixWorld);
+      const frente = pontoVoo.clone().normalize().dot(camera.position.clone().sub(pontoVoo).normalize());
+      pontoVoo.project(camera);
+      o.el.style.opacity = chegou ? some * suave(0.05, 0.25, frente) : 0;
+      o.el.style.transform = `translate(${((pontoVoo.x + 1) / 2) * largura}px, ${((1 - pontoVoo.y) / 2) * altura}px) translate(-4px, -50%)`;
+      if (idade > 4.7) {
+        globo.remove(o.tubo); o.tubo.geometry.dispose(); o.mat.dispose(); o.el.remove();
+        voos.splice(i, 1);
+      }
+    }
+  }
   const rotulos = [CURITIBA, ...DESTINOS].map((c) => {
     const el = document.createElement('span');
     el.className = 'rotulo';
@@ -252,6 +320,7 @@ async function iniciar() {
       r.el.style.transform = `translate(${((v.x + 1) / 2) * largura}px, ${y}px) translate(-50%, ${n === 0 ? '8px' : 'calc(-100% - 8px)'})`;
     });
 
+    atualizarVoos(tempo);
     renderer.render(cena, camera);
   }
 
@@ -276,7 +345,7 @@ async function iniciar() {
   canvas.addEventListener('pointerup', soltar);
   canvas.addEventListener('pointercancel', soltar);
 
-  let p = alvo(), antes = 0;
+  let p = alvo(), antes = 0, mexeu = -1e9, ultimoVoo = 0;
   function quadro(agora) {
     const dt = Math.min(0.1, (agora - antes) / 1000);
     antes = agora;
@@ -291,6 +360,9 @@ async function iniciar() {
       }
     }
     desenhar(p, agora);
+    // enquanto a pessoa rola ou arrasta, sai uma rota nova a cada ~0,7 s, no máximo 4 na tela
+    if (giro.arrastando || Math.abs(alvo() - p) > 0.0008 || Math.hypot(giro.vx, giro.vy) > 0.05) mexeu = agora;
+    if (agora - mexeu < 500 && agora - ultimoVoo > 700 && voos.length < 4) ultimoVoo = novoVoo(agora) ? agora : agora - 450;
   }
 
   new ResizeObserver(() => { ajustar(); desenhar(p, performance.now()); }).observe(palco);
