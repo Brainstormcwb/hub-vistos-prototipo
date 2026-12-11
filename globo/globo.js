@@ -230,7 +230,7 @@ async function iniciar() {
     const i = Math.floor(s);
     const k = suave(0, 1, s - i);
     const a = VISTAS[i], b = VISTAS[i + 1];
-    globo.rotation.set(rad(THREE.MathUtils.lerp(a.lat, b.lat, k)), -rad(THREE.MathUtils.lerp(a.lon, b.lon, k)), 0);
+    globo.rotation.set(rad(THREE.MathUtils.lerp(a.lat, b.lat, k)) + giro.y, -rad(THREE.MathUtils.lerp(a.lon, b.lon, k)) + giro.x, 0);
     nuvens.rotation.y = tempo * 0.000012;
     camera.updateMatrixWorld();
     globo.updateMatrixWorld();
@@ -255,11 +255,41 @@ async function iniciar() {
     renderer.render(cena, camera);
   }
 
+  // clique e arrasta: gira o globo por cima do giro da rolagem; ao soltar, ele desliza um pouco
+  // e, depois de um tempo parado, volta sozinho para a rota que a rolagem está mostrando
+  const giro = { x: 0, y: 0, vx: 0, vy: 0, arrastando: false, ultimo: 0, px: 0, py: 0 };
+  canvas.addEventListener('pointerdown', (e) => {
+    giro.arrastando = true; giro.px = e.clientX; giro.py = e.clientY; giro.vx = giro.vy = 0;
+    canvas.setPointerCapture(e.pointerId);
+    canvas.classList.add('arrastando');
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!giro.arrastando) return;
+    const escala = 2.4 / Math.max(300, palco.clientHeight);
+    const dx = (e.clientX - giro.px) * escala, dy = (e.clientY - giro.py) * escala;
+    giro.px = e.clientX; giro.py = e.clientY;
+    giro.x += dx; giro.y = THREE.MathUtils.clamp(giro.y + dy, -0.6, 0.6);
+    giro.vx = dx * 60; giro.vy = dy * 60;
+    giro.ultimo = performance.now();
+  });
+  const soltar = () => { giro.arrastando = false; giro.ultimo = performance.now(); canvas.classList.remove('arrastando'); };
+  canvas.addEventListener('pointerup', soltar);
+  canvas.addEventListener('pointercancel', soltar);
+
   let p = alvo(), antes = 0;
   function quadro(agora) {
     const dt = Math.min(0.1, (agora - antes) / 1000);
     antes = agora;
     p += (alvo() - p) * (1 - Math.exp(-dt * 3.2));
+    if (!giro.arrastando) {
+      giro.x += giro.vx * dt; giro.y = THREE.MathUtils.clamp(giro.y + giro.vy * dt, -0.6, 0.6);
+      const freio = Math.exp(-dt * 3);
+      giro.vx *= freio; giro.vy *= freio;
+      if (agora - giro.ultimo > 2500) {
+        const volta = 1 - Math.exp(-dt * 1.2);
+        giro.x -= giro.x * volta; giro.y -= giro.y * volta;
+      }
+    }
     desenhar(p, agora);
   }
 
