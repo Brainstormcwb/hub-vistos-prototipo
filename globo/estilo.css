@@ -33,7 +33,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .logo-escuro { fill: #231f20; transition: fill .25s; }
 .logo-sol { fill: var(--sol); }
 .logo-verde { fill: var(--teal); }
-.leitura .topo { position: absolute; }
+.leitura.rolou .topo { background: rgb(247 246 241 / .94); box-shadow: 0 1px 0 rgb(22 48 47 / .08); }
 .menu { display: flex; gap: 26px; }
 .menu a, .falar, .menu-movel summary { text-decoration: none; text-transform: uppercase; letter-spacing: .09em; font-size: 12px; font-weight: 500; }
 .falar { border-bottom: 2px solid var(--sol); padding-bottom: 3px; }
@@ -47,6 +47,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .lista { list-style: none; margin-bottom: 20px; }
 .lista li { border-top: 1px solid rgb(22 48 47 / .18); padding: 14px 0 12px; }
 .lista p { margin: 2px 0 0; font-size: 15.5px; line-height: 1.65; }
+
+/* ---------- WhatsApp flutuante ---------- */
+.whats-flutuante { position: fixed; z-index: 85; right: 24px; bottom: 24px; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / .22); transition: transform .25s; }
+.whats-flutuante:hover { transform: scale(1.07); }
+.whats-flutuante svg { width: 30px; height: 30px; }
 
 /* ---------- barra de destinos ---------- */
 .rota { position: fixed; z-index: 80; left: 50%; bottom: 22px; transform: translate(-50%, 14px); display: flex; align-items: center; gap: 22px; padding: 10px 18px 10px 26px; background: rgb(247 246 241 / .92); backdrop-filter: blur(10px); border-radius: 3px; box-shadow: 0 10px 30px rgb(10 40 40 / .1); color: var(--tinta); font-size: 14.5px; opacity: 0; visibility: hidden; transition: opacity .35s, transform .35s, visibility .35s; }
@@ -196,7 +201,8 @@ html:not(.com3d) .poster { top: auto; bottom: -55vh; }
   .marca svg { width: 76px; }
   .dupla { grid-template-columns: 1fr; gap: 40px; }
   .contato { grid-template-columns: 1fr; }
-  .rota { left: 12px; right: 12px; bottom: 12px; transform: translateY(14px); justify-content: space-between; padding: 6px 6px 6px 16px; }
+  .whats-flutuante { right: 14px; bottom: 14px; width: 52px; height: 52px; }
+  .rota { left: 12px; right: 76px; bottom: 12px; transform: translateY(14px); justify-content: space-between; padding: 6px 6px 6px 16px; }
   .rota.visivel { transform: none; }
   .rota-titulo { display: none; }
   .rota-atual { display: flex; align-items: center; gap: 10px; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; padding: 8px 0; }
@@ -215,12 +221,14 @@ html:not(.com3d) .poster { top: auto; bottom: -55vh; }
 @media (max-width: 760px) {
   body { font-size: 16px; }
   .bloco, .intro .fixo { padding: 100px 20px 40px; }
-  .pais .veu { background: #f4f3ecd6; }
-  .cidade .veu { background: #f4f3ecb8; }
+  /* no celular a foto aparece quase inteira; o texto ganha um fundo claro próprio */
+  .pais .veu, .cidade .veu { background: linear-gradient(#f4f3ec00 0%, #f4f3ec33 60%, #f4f3ec66 100%); }
+  .cidade .coluna, .pais .coluna { background: rgb(247 246 241 / .82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: 22px 20px 8px; border-radius: 4px; }
   .escuro .veu { background: #042c29db; }
   .vapor { display: none; }
   .com-nuvens .intro { height: 230svh; }
   .com-nuvens .ancora { top: 125svh; }
+  .cloud-piece, .cloud-entry-piece { object-fit: cover; }
   .cloud-caption-label { font-size: 10px; }
   .cloud-caption-country { font-size: 40px; }
 }
