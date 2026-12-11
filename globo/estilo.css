@@ -176,7 +176,7 @@ html:not(.com3d) .poster { top: auto; bottom: -55vh; }
 .nota-google { font-size: 14px; letter-spacing: .06em; margin-bottom: 44px; }
 .estrelas { color: var(--sol); letter-spacing: 2px; }
 .fileira { display: flex; width: max-content; margin-bottom: 22px; }
-.faixa { display: flex; gap: 22px; padding-right: 22px; animation: correr 70s linear infinite; }
+.faixa { display: flex; align-items: flex-start; gap: 22px; padding-right: 22px; animation: correr 70s linear infinite; }
 .volta .faixa { animation-direction: reverse; animation-duration: 80s; }
 .fileira:hover .faixa { animation-play-state: paused; }
 @keyframes correr { to { transform: translateX(-100%); } }
@@ -265,6 +265,8 @@ html:not(.com3d) .poster { top: auto; bottom: -55vh; }
   .sobre-abre, .fundadora, .sobre-bloco { grid-template-columns: 1fr; }
   .sobre-abre { padding-top: 110px; }
   .valores { grid-template-columns: 1fr; }
+  .aval { width: 290px; padding: 18px 20px; }
+  .aval blockquote { font-size: 14.5px; }
   .numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .numeros li { font-size: 10.5px; }
   .numeros strong { font-size: 24px; }
