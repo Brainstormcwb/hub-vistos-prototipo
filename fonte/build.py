@@ -16,6 +16,9 @@ SITE = RAIZ / "globo"
 CONTEUDO = RAIZ / "fonte" / "conteudo"
 BASE = "https://hubvistos.com.br"
 WA = "https://wa.me/5541999810368"
+# muda a cada geração, para o navegador do celular não usar CSS e JS antigos
+import time
+VERSAO = time.strftime("%Y%m%d%H%M")
 
 MESES = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
 
@@ -66,7 +69,7 @@ def relativo(doc, raiz):
 def pagina(titulo, descricao, canonico, corpo, classe="", scripts=("site",), ld=None, raiz=""):
     menu = [("Visto americano", "/#visto-americano"), ("Outros destinos", "/#canada"), ("Blog", "/blog/"), ("Dúvidas", "/#duvidas"), ("Contato", "/#contato")]
     itens = "".join(f'<a href="{h}">{t}</a>' for t, h in menu)
-    js = "".join(f'<script type="module" src="/{s}.js"></script>\n' for s in scripts)
+    js = "".join(f'<script type="module" src="/{s}.js?v={VERSAO}"></script>\n' for s in scripts)
     dados = "".join(f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>\n' for d in (ld or []))
     importmap = '<script type="importmap">\n{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js" } }\n</script>\n' if "globo" in scripts else ""
     html_final = f"""<!doctype html>
@@ -80,7 +83,7 @@ def pagina(titulo, descricao, canonico, corpo, classe="", scripts=("site",), ld=
 <link rel="canonical" href="{canonico}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="/estilo.css">
+<link rel="stylesheet" href="/estilo.css?v={VERSAO}">
 {importmap}{js}{dados}</head>
 <body class="{classe}">
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>

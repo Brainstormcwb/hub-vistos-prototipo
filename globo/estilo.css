@@ -230,7 +230,11 @@ html:not(.com3d) .poster { top: auto; bottom: -55vh; }
   .com-nuvens .intro { height: 230svh; }
   .com-nuvens .ancora { top: 125svh; }
   /* a nuvem mantém a proporção e as bordas do recorte somem num degradê, sem corte reto */
-  .cloud-piece, .cloud-entry-piece { object-fit: cover; -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%); mask-image: radial-gradient(closest-side, #000 45%, transparent 100%); }
+  /* no celular cada nuvem cobre a tela inteira com folga: as bordas da imagem ficam fora da tela
+     e ainda somem num degradê, então não aparece divisão */
+  .cloud-piece, .cloud-entry-piece { object-fit: cover; -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); }
+  .cloud-dive .cloud-depth > img.cloud-piece { left: -70%; width: 240%; top: -25%; height: 150%; }
+  .cloud-dive .dive-mid > img.cloud-piece:nth-child(2), .cloud-dive .dive-far > img.cloud-piece:nth-child(3) { top: -10%; }
   .cloud-caption-label { font-size: 10px; }
   .cloud-caption-country { font-size: 40px; }
 }
