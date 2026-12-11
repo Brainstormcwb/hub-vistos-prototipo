@@ -13,7 +13,7 @@ ARTIGOS = [
         "resumo": "A Polícia Federal integrou o formulário do passaporte à conta gov.br. Veja quem precisa de conta, o nível exigido, o caso das crianças e o que continua igual.",
         "categoria": "Passaporte",
         "data": "2026-12-11",
-        "capa": "passaporte-brasileiro",
+        "capa": "passaporte-gov-br",
         "prompt": "close-up photograph of a smartphone with a dark blank screen resting on a light wooden desk next to a dark green booklet lying face down, a pair of glasses and a small plant, soft natural window light, shallow depth of field, calm modern editorial style, muted teal and warm tones",
         "corpo": """
 <p>Quem for tirar ou renovar o passaporte a partir de <strong>14 de dezembro de 2026</strong> vai começar o pedido de um jeito diferente. A Polícia Federal passou a integrar o formulário de solicitação à conta gov.br, e parte dos dados já cadastrados ali entra no formulário automaticamente.</p>
