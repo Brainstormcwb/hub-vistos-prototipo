@@ -37,6 +37,8 @@ def logo():
 
 
 def seta(rotulo, href, extra=""):
+    if href.startswith(WA) and not extra:
+        extra = ' target="_blank" rel="noopener"'
     return f'<a class="seta" href="{e(href)}"{extra}><span>{rotulo}</span><i aria-hidden="true">→</i></a>'
 
 
@@ -258,13 +260,13 @@ def rota():
 
 def cidade():
     blocos = [
-        bloco(f"""<h1>Assessoria e consultoria para vistos consulares em Curitiba</h1>
-<p class="guia">Visto americano, canadense, australiano, mexicano, taiwanês e vietnamita, visto de imigrante e Green Card. Antes de qualquer formulário ou taxa, analisamos o seu caso. Atendimento no Shopping Pátio Batel e online para todo o Brasil.</p>
+        bloco(f"""<h1>Assessoria e consultoria para visto americano em Curitiba</h1>
+<p class="guia">Do DS-160 à entrevista no consulado, analisamos o seu caso antes de qualquer formulário ou taxa. Também cuidamos de visto de imigrante, Green Card e vistos para Canadá, México, Austrália, Taiwan e Vietnã. No Shopping Pátio Batel e online para todo o Brasil.</p>
 {botao("Avaliar meu caso", WA)}""", "abre"),
-        bloco(f"""<h2>Assessoria para visto americano em Curitiba</h2>
+        bloco(f"""<h2>Por que contar com uma assessoria de visto americano</h2>
 <p>A maioria das negativas vem de algo que dava para evitar: uma resposta do formulário que não bate com o que se diz na entrevista, um vínculo com o Brasil mal explicado, um documento que não sustenta o que foi declarado.</p>
 <p>A taxa consular não é devolvida se o visto for negado. Por isso a conferência vem antes do pagamento.</p>
-{seta("Como funciona a assessoria de visto americano", BASE + "/servicos/visto-americano/")}""", ident="visto-americano"),
+{seta("Avaliar meu caso no WhatsApp", wa("Olá, quero assessoria para o visto americano"))}""", ident="visto-americano"),
         bloco("<h2>Tipos de visto americano: qual é o seu?</h2>" + lista([
             ("B1/B2: turismo e negócios", "Passeio, visita à família, tratamento médico, reuniões, feiras e conferências. Não autoriza trabalho remunerado."),
             ("F-1 e M-1: estudo", "Cursos acadêmicos (F-1) e cursos técnicos ou vocacionais (M-1)."),
@@ -274,14 +276,13 @@ def cidade():
         ]) + "<p>O Brasil não participa do programa de isenção de visto (ESTA): para viajar aos Estados Unidos com passaporte brasileiro, é preciso visto.</p>"),
         bloco("""<h2>DS-160, agendamento e entrevista no consulado</h2>
 <p>O DS-160 é preenchido em inglês, e cada campo vira uma informação que o oficial lê como verdade. A Hub revisa as respostas antes do envio, orienta o pagamento no canal oficial e prepara você para a entrevista.</p>
-<p>Curitiba não tem consulado americano. As entrevistas acontecem em São Paulo, Rio de Janeiro, Brasília, Recife ou Porto Alegre, e avaliamos com você a melhor cidade para a sua agenda.</p>""" + seta("Como funciona o agendamento", "/blog/como-funciona-o-agendamento-do-visto-americano/")),
+<p>Curitiba não tem consulado americano. As entrevistas acontecem em São Paulo, Rio de Janeiro, Brasília, Recife ou Porto Alegre, e avaliamos com você a melhor cidade para a sua agenda.</p>""" + seta("Agendar com a Hub", wa("Olá, quero ajuda com o DS-160 e o agendamento do visto americano"))),
         bloco("""<h2>Renovação do visto americano e visto negado</h2>
 <p>As regras de renovação e de dispensa de entrevista mudaram há pouco e mudam com frequência. Confirmamos a sua situação antes de qualquer passo.</p>
 <p>Teve o visto negado? Pedir de novo sem mudar nada costuma repetir o resultado. Analisamos o que pode ter pesado e dizemos com honestidade se, e quando, vale tentar outra vez.</p>""" + seta("Analisar uma negativa", wa("Olá, tive um visto negado e quero entender o que fazer"))),
         bloco(f"""<h2>Visto de imigrante e Green Card</h2>
 <p>O Green Card é a residência permanente nos Estados Unidos e pode vir por família, emprego, investimento (EB-5) e outras bases. Para quem está no Brasil, o caso segue pelo consulado: NVC, formulário DS-260, exame médico e entrevista no Rio de Janeiro.</p>
-{seta("Visto de imigrante: a fase consular", BASE + "/servicos/visto-de-imigrante-americano/")}
-{seta("Caminhos para o Green Card", BASE + "/servicos/green-card/")}"""),
+{seta("Conversar sobre Green Card", wa("Olá, quero saber sobre visto de imigrante e Green Card"))}"""),
     ]
     return f"""<section class="cidade" aria-label="Visto americano">
   <div class="fundo">
@@ -308,7 +309,7 @@ def pais(ident, nome, imagem, intro, extras="", escuro=False, lado=1, fato=""):
 def paises():
     canada = pais("canada", "Canadá", "canada", f"""<h2>Assessoria para visto canadense</h2>
 <p>No Canadá a decisão costuma sair dos documentos e formulários enviados online, em regra sem entrevista. Uma incoerência ou um comprovante que falta pode virar recusa, sem chance de explicar pessoalmente.</p>
-{seta("Como funciona a assessoria de visto canadense", BASE + "/servicos/visto-canadense/")}""",
+{seta("Falar sobre o visto canadense", wa("Olá, quero assessoria para o visto canadense"))}""",
         bloco("<h2>eTA ou visto de visitante?</h2>" + lista([
             ("eTA", "Autorização eletrônica para quem viaja de avião e tem visto americano válido ou teve visto canadense nos últimos 10 anos."),
             ("Visto de visitante", "Para passeio, visitas, negócios e cursos de até 6 meses."),
@@ -317,7 +318,7 @@ def paises():
         fato="O Canadá tem mais lagos do que todo o resto do mundo junto. Dá para perder a conta, só não dá para perder um documento.")
     australia = pais("australia", "Austrália", "australia", f"""<h2>Assessoria para visto australiano</h2>
 <p>Com passaporte brasileiro, quem vai passear pede o visto de visitante (subclasse 600). Guia que fala em eVisitor ou ETA trata de autorizações de outros países.</p>
-{seta("Como funciona a assessoria de visto australiano", BASE + "/servicos/visto-australiano/")}""",
+{seta("Falar sobre o visto australiano", wa("Olá, quero assessoria para o visto australiano"))}""",
         bloco("<h2>Um visto para cada objetivo</h2>" + lista([
             ("Visitante, subclasse 600", "Turismo, visita a família e amigos, negócios curtos e cursos de até 12 semanas. Não autoriza trabalho."),
             ("Estudante, subclasse 500", "Estudo mais longo em instituição reconhecida, com matrícula e comprovações próprias."),
@@ -361,7 +362,7 @@ def home(posts):
     <div class="some">
       <h2>Assessoria consular: despachante consular em Curitiba</h2>
       <p>Consulados e embaixadas têm regras próprias para formulários, documentos, prazos e agendamentos. Errar um detalhe significa refazer, esperar de novo ou perder a data.</p>
-      {seta("Serviços consulares da Hub", BASE + "/servicos/assessoria-consular/")}
+      {seta("Pedir um serviço consular", wa("Olá, preciso de um serviço de assessoria consular"))}
     </div>
     <div class="some">{lista([
         ("Agendamentos e protocolos", "Data, documentação e entrega do pedido no consulado ou embaixada."),
@@ -374,7 +375,7 @@ def home(posts):
   <div class="sobre some">
     <h2>16 anos de experiência em vistos</h2>
     <p>A Hub foi fundada em 2023 por Cristina Gomes de Brito Levandoski, depois de 13 anos de atuação no mercado de vistos, e já acompanha uma história de mais de 10 mil clientes atendidos. O compromisso é entender o caso antes de indicar um caminho. Não prometemos aprovação.</p>
-    {seta("Conheça quem somos", BASE + "/quem-somos/")}
+    {seta("Falar com a Hub", WA)}
   </div>
 </section>"""
     faq = '<section class="duvidas" id="duvidas"><h2>Dúvidas frequentes sobre assessoria de visto</h2>' + "".join(
@@ -403,8 +404,8 @@ def home(posts):
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in FAQ]},
     ]
     corpo = rota() + cidade() + paises() + consular + faq + blog + globo
-    return pagina("Assessoria e consultoria de vistos em Curitiba | Hub Vistos",
-                  "Assessoria para visto americano, canadense, australiano, mexicano, taiwanês, vietnamita e Green Card. Análise do seu caso, DS-160 e preparo para a entrevista. Curitiba e online.",
+    return pagina("Assessoria e consultoria para visto americano em Curitiba | Hub Vistos",
+                  "Assessoria e consultoria para visto americano em Curitiba: análise do caso, DS-160, agendamento e preparo para a entrevista. Também Green Card, Canadá, México, Austrália, Taiwan e Vietnã.",
                   BASE + "/", corpo, "inicio", ("site", "nuvens", "globo"), ld)
 
 
