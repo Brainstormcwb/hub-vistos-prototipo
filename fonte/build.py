@@ -43,7 +43,8 @@ def seta(rotulo, href, extra=""):
 
 
 def botao(rotulo, href):
-    return f'<a class="botao" href="{e(href)}">{rotulo}</a>'
+    extra = ' target="_blank" rel="noopener"' if href.startswith(WA) else ""
+    return f'<a class="botao" href="{e(href)}"{extra}>{rotulo}</a>'
 
 
 def lista(itens):
@@ -295,7 +296,21 @@ def cidade():
 </section>"""
 
 
+CTA_PAIS = {
+    "canada": ("Quero ajuda com o visto canadense", "Olá, quero assessoria para o visto canadense"),
+    "mexico": ("Quero ajuda com o visto mexicano", "Olá, quero assessoria para o visto mexicano"),
+    "australia": ("Quero ajuda com o visto australiano", "Olá, quero assessoria para o visto australiano"),
+    "taiwan": ("Quero ajuda com o visto de Taiwan", "Olá, quero assessoria para o visto de Taiwan"),
+    "vietna": ("Quero ajuda com o e-visa do Vietnã", "Olá, quero assessoria para o e-visa do Vietnã"),
+}
+
+
 def pais(ident, nome, imagem, intro, extras="", escuro=False, lado=1, fato=""):
+    # o último bloco de cada país termina com uma chamada para o WhatsApp
+    if extras and ident in CTA_PAIS:
+        rotulo, msg = CTA_PAIS[ident]
+        corte = extras.rindex("</div></div>")
+        extras = extras[:corte] + f'<p class="fecho">{botao(rotulo, wa(msg))}</p>' + extras[corte:]
     tema = ' data-tema="escuro"' if escuro else ""
     return f"""<section class="pais{' escuro' if escuro else ''}" data-nuvem="{e("|" + nome + "|" + fato)}" data-lado="{lado}"{tema}>
   <span class="ancora" id="{ident}"></span>
