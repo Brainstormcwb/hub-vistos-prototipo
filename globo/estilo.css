@@ -229,7 +229,8 @@ html:not(.com3d) .poster { top: auto; bottom: -55vh; }
   .vapor { display: none; }
   .com-nuvens .intro { height: 230svh; }
   .com-nuvens .ancora { top: 125svh; }
-  .cloud-piece, .cloud-entry-piece { object-fit: cover; }
+  /* a nuvem mantém a proporção e as bordas do recorte somem num degradê, sem corte reto */
+  .cloud-piece, .cloud-entry-piece { object-fit: cover; -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%); mask-image: radial-gradient(closest-side, #000 45%, transparent 100%); }
   .cloud-caption-label { font-size: 10px; }
   .cloud-caption-country { font-size: 40px; }
 }
