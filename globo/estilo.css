@@ -170,6 +170,47 @@ html:not(.com3d) .poster { top: auto; bottom: -55vh; }
 .rodape p { margin-bottom: 8px; }
 .rodape .aviso { opacity: .75; max-width: 700px; }
 
+/* ---------- avaliações do Google ---------- */
+.avaliacoes { padding: 110px 0 100px; background: #eef1ed; overflow: hidden; text-align: center; }
+.avaliacoes h2 { margin-bottom: 8px; padding: 0 20px; }
+.nota-google { font-size: 14px; letter-spacing: .06em; margin-bottom: 44px; }
+.estrelas { color: var(--sol); letter-spacing: 2px; }
+.fileira { display: flex; width: max-content; margin-bottom: 22px; }
+.faixa { display: flex; gap: 22px; padding-right: 22px; animation: correr 70s linear infinite; }
+.volta .faixa { animation-direction: reverse; animation-duration: 80s; }
+.fileira:hover .faixa { animation-play-state: paused; }
+@keyframes correr { to { transform: translateX(-100%); } }
+.aval { width: 360px; flex: none; margin: 0; text-align: left; background: #fff; border-radius: 4px; padding: 22px 24px; box-shadow: 0 6px 20px rgb(10 40 40 / .06); transition: transform .3s; }
+.aval:hover { transform: translateY(-4px); }
+.aval blockquote { margin: 10px 0 14px; font-size: 15.5px; line-height: 1.6; }
+.aval figcaption { font-size: 13px; opacity: .75; }
+.aval figcaption strong { font-weight: 500; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .faixa { animation: none; } .fileira { overflow-x: auto; width: auto; } }
+
+/* ---------- quem somos ---------- */
+.sobre-pagina h1 { font-size: clamp(32px, 3.6vw, 52px); }
+.sobre-abre { display: grid; grid-template-columns: 1fr 1.1fr; gap: 6vw; align-items: center; padding: 140px var(--lado) 90px; }
+.sobre-abre img, .sobre-bloco img { width: 100%; height: auto; border-radius: 4px; }
+.numeros { list-style: none; display: flex; flex-wrap: wrap; gap: 34px; margin-top: 34px; }
+.numeros li { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; display: grid; }
+.numeros strong { font-size: 32px; font-weight: 300; letter-spacing: 0; text-transform: none; color: var(--petroleo); }
+.fundadora { display: grid; grid-template-columns: .8fr 1fr; gap: 6vw; align-items: center; padding: 100px var(--lado); background: #eef1ed; }
+.fundadora img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 4px; }
+.fundadora .cargo { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--petroleo); margin-bottom: 10px; }
+.sobre-bloco { display: grid; grid-template-columns: .8fr 1fr; gap: 6vw; align-items: center; padding: 110px var(--lado); }
+.sobre-bloco img { aspect-ratio: 4 / 5; object-fit: cover; }
+.sobre-bloco h2 + p { margin-top: 0; }
+.sobre-bloco h2:not(:first-child) { margin-top: 44px; }
+.missao { padding: 100px var(--lado); background: var(--noite); color: var(--papel); }
+.missao .dupla { margin-bottom: 70px; }
+.valores { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 40px; }
+.valores li { border-top: 1px solid rgb(247 246 241 / .25); padding-top: 18px; }
+.valores span { color: var(--sol); font-size: 13px; }
+.valores h3 { margin: 6px 0 8px; font-size: 18px; }
+.valores p { font-size: 15.5px; opacity: .85; }
+.sobre-fim { text-align: center; padding: 110px 20px 120px; }
+.sobre-fim p { margin-bottom: 26px; }
+
 /* ---------- blog: páginas ---------- */
 .artigo { max-width: 760px; margin: 0 auto; padding: 130px 20px 100px; font-size: 18px; }
 .artigo h2 { margin-top: 48px; font-size: 28px; }
@@ -178,6 +219,7 @@ html:not(.com3d) .poster { top: auto; bottom: -55vh; }
 .artigo img { display: block; max-width: 100%; height: auto; border-radius: 6px; margin: 28px 0; }
 .artigo figure { margin: 0; }
 .trilha, .data { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+.artigo .fonte { font-size: 14px; opacity: .7; margin-top: 30px; }
 .chamada { border-top: 1px solid rgb(22 48 47 / .25); border-bottom: 1px solid rgb(22 48 47 / .25); padding: 32px 0; margin: 50px 0; }
 .indice { padding: 130px var(--lado) 100px; }
 .indice ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 48px 32px; margin-top: 46px; }
@@ -220,6 +262,12 @@ html:not(.com3d) .poster { top: auto; bottom: -55vh; }
   .topo { gap: 18px; }
   .marca svg { width: 76px; }
   .dupla { grid-template-columns: 1fr; gap: 40px; }
+  .sobre-abre, .fundadora, .sobre-bloco { grid-template-columns: 1fr; }
+  .sobre-abre { padding-top: 110px; }
+  .valores { grid-template-columns: 1fr; }
+  .numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .numeros li { font-size: 10.5px; }
+  .numeros strong { font-size: 24px; }
   .contato { grid-template-columns: 1fr; }
   .whats-flutuante { right: 14px; bottom: 14px; width: 52px; height: 52px; }
   .rota { left: 12px; right: 76px; bottom: 12px; transform: translateY(14px); justify-content: space-between; padding: 6px 6px 6px 16px; }

@@ -67,7 +67,7 @@ def relativo(doc, raiz):
 
 
 def pagina(titulo, descricao, canonico, corpo, classe="", scripts=("site",), ld=None, raiz=""):
-    menu = [("Visto americano", "/#visto-americano"), ("Outros destinos", "/#canada"), ("Blog", "/blog/"), ("Dúvidas", "/#duvidas"), ("Contato", "/#contato")]
+    menu = [("Visto americano", "/#visto-americano"), ("Outros destinos", "/#canada"), ("Quem somos", "/quem-somos/"), ("Blog", "/blog/"), ("Dúvidas", "/#duvidas"), ("Contato", "/#contato")]
     itens = "".join(f'<a href="{h}">{t}</a>' for t, h in menu)
     js = "".join(f'<script type="module" src="/{s}.js?v={VERSAO}"></script>\n' for s in scripts)
     dados = "".join(f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>\n' for d in (ld or []))
@@ -215,10 +215,10 @@ def gerar_blog(posts):
     cards = "".join(
         f'<li><a href="/blog/{p["slug"]}/"><img src="{p["capa"]}" alt="" loading="lazy"><h2>{e(p["titulo"])}</h2><p>{e(p["resumo"])}</p></a></li>'
         for p in posts)
-    corpo = f'<section class="indice"><h1>Blog Hub Vistos: guias sobre visto americano</h1><p>Documentos, entrevista, agendamento e renovação, escritos por quem acompanha esses processos.</p><ul>{cards}</ul></section>'
+    corpo = f'<section class="indice"><h1>Blog Hub Vistos: vistos, passaporte e viagens</h1><p>Visto americano, Canadá, México, Austrália, Europa e Ásia: regras, custos e passo a passo, escritos por quem acompanha esses processos todos os dias.</p><ul>{cards}</ul></section>'
     (SITE / "blog" / "index.html").write_text(pagina(
-        "Blog sobre visto americano e vistos consulares | Hub Vistos",
-        "Guias da Hub Vistos sobre documentos, entrevista, agendamento e renovação do visto americano.",
+        "Blog sobre vistos, passaporte e viagens | Hub Vistos",
+        "Guias da Hub Vistos sobre visto americano, eTA do Canadá, México, Austrália, Europa, passaporte e seguro viagem.",
         BASE + "/blog/", corpo, "leitura", raiz="../"), encoding="utf-8")
 
 
@@ -375,6 +375,28 @@ def paises():
     return canada + mexico + australia + taiwan + vietna
 
 
+def avaliacoes():
+    """Faixa de avaliações do Google em duas fileiras que correm em sentidos opostos."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from avaliacoes import AVALIACOES, PERFIL_GOOGLE
+    if not AVALIACOES:
+        return ""
+    estrelas = '<span class="estrelas" aria-label="5 estrelas">★★★★★</span>'
+    cartoes = [f'<figure class="aval">{estrelas}<blockquote>{e(a["texto"])}</blockquote><figcaption><strong>{e(a["nome"])}</strong> · {e(a.get("quando", ""))}</figcaption></figure>' for a in AVALIACOES]
+    meio = (len(cartoes) + 1) // 2
+    def fileira(itens, classe):
+        # repete a fileira para a animação emendar sem corte
+        return f'<div class="fileira {classe}"><div class="faixa">{"".join(itens)}</div><div class="faixa" aria-hidden="true">{"".join(itens)}</div></div>'
+    return f"""<section class="avaliacoes" id="avaliacoes">
+  <h2>Quem já viajou com a Hub</h2>
+  <p class="nota-google"><span class="estrelas">★★★★★</span> Nota 5,0 no Google</p>
+  {fileira(cartoes[:meio], "vai")}
+  {fileira(cartoes[meio:] or cartoes[:meio], "volta")}
+  <p class="todos">{seta("Ver todas no Google", PERFIL_GOOGLE, ' target="_blank" rel="noopener"')}</p>
+</section>"""
+
+
 def home(posts):
     consular = f"""<section class="consular" id="assessoria-consular">
   <div class="dupla">
@@ -394,14 +416,14 @@ def home(posts):
   <div class="sobre some">
     <h2>16 anos de experiência em vistos</h2>
     <p>A Hub foi fundada em 2023 por Cristina Gomes de Brito Levandoski, depois de 13 anos de atuação no mercado de vistos, e já acompanha uma história de mais de 10 mil clientes atendidos. O compromisso é entender o caso antes de indicar um caminho. Não prometemos aprovação.</p>
-    {seta("Falar com a Hub", WA)}
+    {seta("Conheça a Hub e a fundadora", "/quem-somos/")}
   </div>
 </section>"""
     faq = '<section class="duvidas" id="duvidas"><h2>Dúvidas frequentes sobre assessoria de visto</h2>' + "".join(
         f"<details><summary>{e(q)}</summary><p>{e(r)}</p></details>" for q, r in FAQ) + "</section>"
     blog = f"""<section class="diario" id="blog" data-tema="escuro">
-  <h2>Do blog: visto americano na prática</h2>
-  {carrossel(posts)}
+  <h2>Do blog: vistos e viagens na prática</h2>
+  {carrossel(posts[:6])}
   <p class="todos">{seta("Todos os artigos", "/blog/")}</p>
 </section>"""
     etapas = ["Análise do perfil", "Visto certo para o objetivo", "Documentos", "Formulários", "Agendamento", "Preparo para a entrevista", "Acompanhamento até a resposta"]
@@ -440,14 +462,103 @@ def home(posts):
          "areaServed": "BR"},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in FAQ]},
     ]
-    corpo = rota() + cidade() + paises() + globo + consular + faq + blog + contato
+    corpo = rota() + cidade() + paises() + globo + consular + avaliacoes() + faq + blog + contato
     return pagina("Assessoria e consultoria para visto americano em Curitiba | Hub Vistos",
                   "Assessoria e consultoria para visto americano em Curitiba: análise do caso, DS-160, agendamento e preparo para a entrevista. Também Green Card, Canadá, México, Austrália, Taiwan e Vietnã.",
                   BASE + "/", corpo, "inicio", ("site", "nuvens", "globo"), ld)
 
 
+def ler_novos():
+    """Artigos escritos para o novo blog (fonte/artigos_novos.py), com capa gerada no ComfyUI."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from artigos_novos import ARTIGOS
+    novos = []
+    for a in ARTIGOS:
+        capa = f"/blog/img/{a['capa']}.webp"
+        if not (SITE / capa.lstrip("/")).exists():
+            capa = "/blog/img/como-funciona-o-agendamento-do-visto-americano.jpg"  # provisória até gerar a capa
+        ano, m, d = a["data"].split("-")
+        novos.append({"slug": a["slug"], "titulo": a["titulo"], "corpo": a["corpo"], "capa": capa, "alt": "",
+                      "seo": a["seo"], "resumo": a["resumo"], "categoria": a["categoria"],
+                      "iso": a["data"], "data": f"{int(d)} de {MESES[int(m) - 1]} de {ano}"})
+    return novos
+
+
+def gerar_quem_somos():
+    valores = [
+        ("Atendimento humano e personalizado", "Ouvir com atenção, acolher as dúvidas e reconhecer que cada cliente tem necessidades próprias."),
+        ("Ética e transparência", "Orientar com honestidade sobre possibilidades, exigências, custos e prazos, mantendo expectativas realistas."),
+        ("Compromisso com cada processo", "Cuidar dos detalhes, acompanhar as etapas e manter o cliente informado ao longo da jornada."),
+        ("Conhecimento em constante evolução", "Unir experiência e atualização para oferecer orientações responsáveis e bem fundamentadas."),
+        ("Confiança e discrição", "Tratar informações, documentos e planos de cada cliente com respeito e confidencialidade."),
+        ("Respeito aos sonhos e projetos", "Entender a importância de cada viagem, reencontro, oportunidade ou mudança de vida."),
+    ]
+    lista_valores = "".join(f"<li><span>{i:02d}</span><h3>{t}</h3><p>{d}</p></li>" for i, (t, d) in enumerate(valores, 1))
+    corpo = f"""<div class="sobre-pagina">
+<section class="sobre-abre">
+  <div>
+    <p class="trilha"><a href="/">Início</a> / Quem somos</p>
+    <h1>Quem somos: 16 anos de experiência em vistos</h1>
+    <p>A Hub Vistos nasceu da experiência de quem conhece o mercado de vistos por dentro e percebeu que ainda havia espaço para fazer diferente: entender o caso antes de indicar um caminho.</p>
+    <ul class="numeros"><li><strong>16 anos</strong>de experiência em vistos</li><li><strong>+10 mil</strong>clientes atendidos</li><li><strong>Curitiba</strong>e online para todo o Brasil</li></ul>
+  </div>
+  <img src="/quem-somos/hero-quem-somos.webp" alt="Atendimento na Hub Vistos, no Shopping Pátio Batel" width="1600" height="900">
+</section>
+
+<section class="fundadora">
+  <img src="/quem-somos/cristina-retrato.webp" alt="Cristina Gomes de Brito Levandoski, fundadora da Hub Vistos" width="1100" height="1650" loading="lazy">
+  <div>
+    <p class="cargo">Fundadora da Hub Vistos</p>
+    <h2>Cristina Gomes de Brito Levandoski</h2>
+    <p>Cristina fundou a Hub Vistos em agosto de 2023, depois de 13 anos de atuação no mercado de vistos. Apaixonada por viagens, e em especial pelos Estados Unidos, ela percebeu ao longo dessa trajetória que muita gente não precisava só de alguém para preencher formulários ou organizar documentos.</p>
+    <p>Precisava de alguém que entendesse o seu caso, ouvisse o que a pessoa queria e acompanhasse o processo de perto, com honestidade sobre o que depende dela e o que depende do consulado. Foi dessa percepção que nasceu a Hub.</p>
+    <p>Hoje, somando os anos antes e depois da Hub, são 16 anos dedicados a vistos e mais de 10 mil clientes atendidos, cada um com uma história diferente por trás do pedido.</p>
+    {seta("Falar com a Cris e a equipe", WA)}
+  </div>
+</section>
+
+<section class="sobre-bloco">
+  <img src="/quem-somos/quem-somos-transparencia.webp" alt="Conferência de documentos na Hub Vistos" width="1100" height="1650" loading="lazy">
+  <div>
+    <h2>Transparência antes de qualquer promessa</h2>
+    <p>Na Hub, o cliente entende o próprio caso antes de decidir. Explicamos o que pode ser feito, quais documentos importam e o que depende do consulado, do primeiro contato até a resposta.</p>
+    <p>Não prometemos aprovação. Prometemos conduzir o processo com responsabilidade, conhecimento e clareza.</p>
+    <h2>Presencial no Batel, online para todo o Brasil</h2>
+    <p>O atendimento presencial é no Shopping Pátio Batel, em Curitiba, de segunda a sábado, das 10h às 21h. Quem está em outra cidade é atendido online, com o mesmo acompanhamento.</p>
+    <p>Para nós, um processo de visto não é uma sequência de formulários. É uma viagem sendo planejada, um estudo que pode mudar uma carreira, uma visita à família ou um projeto de vida.</p>
+  </div>
+</section>
+
+<section class="missao">
+  <div class="dupla">
+    <div><h2>Missão</h2><p>Facilitar o caminho de quem deseja viajar, estudar, trabalhar ou viver no exterior, com assessoria em vistos e processos imigratórios feita com conhecimento, clareza e acompanhamento próximo.</p></div>
+    <div><h2>Visão</h2><p>Ser referência em assessoria de vistos e consultoria imigratória no Brasil, reconhecida pela confiança dos clientes, pela qualidade das orientações e pelo cuidado em cada etapa.</p></div>
+  </div>
+  <h2>Valores</h2>
+  <ol class="valores">{lista_valores}</ol>
+</section>
+
+<section class="sobre-fim">
+  <h2>Pronto para começar a sua viagem?</h2>
+  <p>Conte o que você pretende fazer e entenda qual é o caminho para o seu caso.</p>
+  {botao("Chamar no WhatsApp", WA)}
+</section>
+</div>"""
+    ld = [{"@context": "https://schema.org", "@type": "AboutPage", "name": "Quem somos | Hub Vistos",
+           "mainEntity": {"@type": "Organization", "name": "Hub Vistos", "foundingDate": "2023-08",
+                          "founder": {"@type": "Person", "name": "Cristina Gomes de Brito Levandoski"}}}]
+    pasta = SITE / "quem-somos"
+    pasta.mkdir(exist_ok=True)
+    (pasta / "index.html").write_text(pagina(
+        "Quem somos: 16 anos de experiência em vistos | Hub Vistos",
+        "Conheça a Hub Vistos e a fundadora Cristina Gomes de Brito Levandoski: 16 anos de experiência em vistos, atendimento no Pátio Batel, em Curitiba, e online.",
+        BASE + "/quem-somos/", corpo, "leitura", ld=ld, raiz="../"), encoding="utf-8")
+
+
 if __name__ == "__main__":
-    posts = ler_posts()
+    gerar_quem_somos()
+    posts = ler_novos() + ler_posts()
     gerar_blog(posts)
     (SITE / "index.html").write_text(home(posts), encoding="utf-8")
     print("ok:", len(posts), "artigos")
