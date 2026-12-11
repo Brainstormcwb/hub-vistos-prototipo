@@ -1,0 +1,9 @@
+# fora do protótipo
+cena3d/
+review/
+site/
+.claude/
+__pycache__/
+# imagens que o site não usa mais
+globo/japan.webp
+globo/china.webp
