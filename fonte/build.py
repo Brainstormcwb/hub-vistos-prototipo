@@ -99,7 +99,7 @@ def pagina(titulo, descricao, canonico, corpo, classe="", scripts=("site",), ld=
 <a class="whats-flutuante" href="{WA}" target="_blank" rel="noopener" aria-label="Falar com a Hub no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.1 7.9c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c.6 1.1 1.4 1.9 2.5 2.5l.6-.5c.2-.2.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3-.1.5-.4.7-.5.4-1.2.6-1.9.4-2.5-.7-4.4-2.6-5.1-5.1-.2-.7 0-1.4.5-2.2z" fill="currentColor"/></svg></a>
 <footer class="rodape" data-tema="escuro">
   <p>Hub Vistos · Assessoria e consultoria de vistos consulares · Shopping Pátio Batel, Curitiba · Atendimento de segunda a sábado, das 10h às 21h</p>
-  <p><a href="{WA}">(41) 9 9981-0368</a> · <a href="mailto:contato@hubvistos.com.br">contato@hubvistos.com.br</a> · <a href="{BASE}/politicas-de-privacidade/">Política de privacidade</a></p>
+  <p><a href="{WA}">(41) 9 9981-0368</a> · <a href="mailto:contato@hubvistos.com.br">contato@hubvistos.com.br</a> · <a href="/politicas-de-privacidade/">Política de privacidade</a></p>
   <p class="aviso">A Hub é uma assessoria privada e independente, sem vínculo com consulados ou órgãos de imigração. A decisão sobre o visto é sempre da autoridade responsável.</p>
 </footer>
 </body>
@@ -556,8 +556,69 @@ def gerar_quem_somos():
         BASE + "/quem-somos/", corpo, "leitura", ld=ld, raiz="../"), encoding="utf-8")
 
 
+def gerar_privacidade():
+    corpo = f"""<article class="artigo">
+  <p class="trilha"><a href="/">Início</a> / Política de privacidade</p>
+  <h1>Política de privacidade</h1>
+  <p class="data">Última atualização: 11 de dezembro de 2026</p>
+  <p>Esta política explica quais dados pessoais a Hub Vistos recebe pelo site e pelos canais de atendimento, para que eles servem, com quem podem ser compartilhados e como você exerce os seus direitos previstos na Lei Geral de Proteção de Dados (Lei nº 13.709/2018, a LGPD).</p>
+
+  <h2>Quem é responsável pelos dados</h2>
+  <p>A controladora dos dados é a Hub Vistos Consulares, assessoria privada de vistos com atendimento no Shopping Pátio Batel, Av. do Batel, 1868, loja 338, piso L3, Curitiba (PR). Dúvidas sobre esta política e pedidos sobre os seus dados podem ser enviados para <a href="mailto:contato@hubvistos.com.br">contato@hubvistos.com.br</a> ou pelo WhatsApp <a href="{WA}">(41) 9 9981-0368</a>.</p>
+
+  <h2>Quais dados recebemos</h2>
+  <ul>
+    <li><strong>No formulário do site:</strong> nome, assunto e a mensagem que você escrever. O formulário não grava nada em servidor: ao enviar, ele abre o WhatsApp com o texto pronto, e a conversa só começa se você mandar a mensagem.</li>
+    <li><strong>No atendimento:</strong> para preparar um pedido de visto ou passaporte, podemos precisar de dados de identificação e contato, documentos pessoais, histórico de viagens, informações profissionais, financeiras e familiares, além de fotos. Pedimos só o que o formulário oficial do país ou do órgão exige para o seu caso.</li>
+    <li><strong>Na navegação:</strong> como qualquer site, o servidor de hospedagem e os serviços que carregam fontes e bibliotecas registram dados técnicos, como endereço IP, navegador e páginas acessadas.</li>
+  </ul>
+
+  <h2>Para que usamos</h2>
+  <ul>
+    <li>Responder ao seu contato e explicar o caminho para o seu caso.</li>
+    <li>Preparar, revisar e acompanhar o seu processo de visto, passaporte ou autorização de viagem, incluindo agendamentos.</li>
+    <li>Emitir documentos fiscais e cumprir obrigações legais.</li>
+    <li>Manter o site funcionando e seguro.</li>
+  </ul>
+  <p>As bases legais são a execução do contrato de assessoria e os procedimentos que vêm antes dele, o cumprimento de obrigação legal, o exercício regular de direitos e, quando for o caso, o seu consentimento. Não vendemos dados pessoais e não usamos as informações do seu processo para publicidade.</p>
+
+  <h2>Com quem os dados podem ser compartilhados</h2>
+  <ul>
+    <li>Com consulados, embaixadas, órgãos de imigração e a Polícia Federal, no envio dos formulários e agendamentos que você contratou. Ao chegar a esses órgãos, os dados passam a seguir as regras deles.</li>
+    <li>Com fornecedores que ajudam a operar o atendimento, como WhatsApp, e-mail, armazenamento em nuvem e contabilidade, apenas no necessário.</li>
+    <li>Com autoridades, quando houver obrigação legal ou ordem judicial.</li>
+  </ul>
+  <p>Alguns desses serviços ficam fora do Brasil. Nesses casos, a transferência ocorre para cumprir o serviço que você pediu, nos termos do artigo 33 da LGPD.</p>
+
+  <h2>Cookies</h2>
+  <p>Este site não usa cookies de publicidade. Os serviços externos que carregam fontes e componentes da página podem registrar dados técnicos de acesso, conforme as políticas de cada um. Se no futuro passarmos a usar ferramentas de medição de audiência, esta política será atualizada antes.</p>
+
+  <h2>Por quanto tempo guardamos</h2>
+  <p>Mantemos os dados do processo enquanto durar a assessoria e, depois disso, pelo prazo necessário para cumprir obrigações legais e fiscais ou para defender direitos. Conversas de quem não chegou a contratar são apagadas quando deixam de ser úteis para o atendimento. Documentos são devolvidos ou descartados com segurança quando não forem mais necessários.</p>
+
+  <h2>Como protegemos</h2>
+  <p>O acesso aos dados fica restrito à equipe que cuida do seu processo, em contas protegidas por senha. Nenhum sistema é totalmente imune a incidentes; se acontecer algum que traga risco relevante, você e a Autoridade Nacional de Proteção de Dados (ANPD) serão avisados, como manda a lei.</p>
+
+  <h2>Seus direitos</h2>
+  <p>Pela LGPD, você pode pedir a qualquer momento: confirmação de que tratamos os seus dados, acesso a eles, correção de dados incompletos ou errados, anonimização, bloqueio ou eliminação do que for desnecessário, portabilidade, informação sobre com quem foram compartilhados e revogação do consentimento. Basta escrever para <a href="mailto:contato@hubvistos.com.br">contato@hubvistos.com.br</a>. Se não ficar satisfeito com a resposta, você pode procurar a ANPD.</p>
+
+  <h2>Menores de idade</h2>
+  <p>Dados de crianças e adolescentes, comuns em pedidos de visto para a família, são tratados com a autorização dos pais ou responsáveis e apenas para o processo contratado.</p>
+
+  <h2>Mudanças nesta política</h2>
+  <p>Esta política pode ser atualizada quando o site ou o atendimento mudarem. A data no topo da página mostra a versão em vigor.</p>
+</article>"""
+    pasta = SITE / "politicas-de-privacidade"
+    pasta.mkdir(exist_ok=True)
+    (pasta / "index.html").write_text(pagina(
+        "Política de privacidade | Hub Vistos",
+        "Como a Hub Vistos trata os dados pessoais recebidos pelo site e no atendimento de vistos, e como exercer os seus direitos pela LGPD.",
+        BASE + "/politicas-de-privacidade/", corpo, "leitura", raiz="../"), encoding="utf-8")
+
+
 if __name__ == "__main__":
     gerar_quem_somos()
+    gerar_privacidade()
     posts = ler_novos() + ler_posts()
     gerar_blog(posts)
     (SITE / "index.html").write_text(home(posts), encoding="utf-8")
