@@ -22,7 +22,7 @@ const VISTAS = [
   { lat: -24, lon: -254 },
 ];
 
-// rotas que surgem enquanto a pessoa rola ou arrasta; os destinos principais da Hub ganham traço e nome mais fortes
+// rotas que surgem enquanto a pessoa rola ou arrasta: os destinos principais da Hub em amarelo, os outros em verde-água claro
 const MUNDO = [
   ['Estados Unidos', 40.71, -74.01, 1], ['Canadá', 43.65, -79.38, 1], ['México', 19.43, -99.13, 1],
   ['Austrália', -33.87, 151.21, 1], ['Taiwan', 25.03, 121.56, 1], ['Vietnã', 21.03, 105.85, 1],
@@ -233,7 +233,7 @@ async function iniciar() {
       const fim = vetor(d.lat, d.lon);
       const alto = 0.03 + 0.15 * (origem.angleTo(fim) / Math.PI);
       const curva = new THREE.CatmullRomCurve3(Array.from({ length: 49 }, (_, i) => naRota(origem, fim, i / 48).multiplyScalar(1.016 + alto * Math.sin((Math.PI * i) / 48))));
-      const mat = new THREE.MeshBasicMaterial({ color: 0xfdba3d, transparent: true, opacity: 1 });
+      const mat = new THREE.MeshBasicMaterial({ color: d.hub ? 0xfdba3d : 0x9fdcd8, transparent: true });
       const tubo = new THREE.Mesh(new THREE.TubeGeometry(curva, 120, d.hub ? 0.0024 : 0.0017, LADOS), mat);
       tubo.geometry.setDrawRange(0, 0);
       globo.add(tubo);
